@@ -128,8 +128,10 @@ void kernelloader::logger::init_mod() {
         logger->set_level(spdlog::level::trace);
 
         if (!spdlog::get("KernelLoaderMod")) {
+            /* 只注册，不改全局默认 logger：
+             * 其它模块（如 LuaLoader）的 spdlog::info 会走默认 logger，
+             * 在这里改掉会让它们的日志被标成 [KernelLoaderMod]。 */
             spdlog::register_logger(logger);
-            spdlog::set_default_logger(logger);
         } else {
             logger = spdlog::get("KernelLoaderMod");
         }
