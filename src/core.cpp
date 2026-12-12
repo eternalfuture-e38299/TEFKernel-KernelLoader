@@ -382,8 +382,8 @@ ml_result_t kernelloader::core::cleanup_ml(ml_entry_t *ml_entry) {
 const ml_info_t * kernelloader::core::get_info() {
     static ml_info_t info = {
         "eternal.future.kernelloader",
-        1,
-        "1.0.0",
+        2,
+        "1.0.1",
         1,
         0,
         nullptr
